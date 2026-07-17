@@ -383,7 +383,7 @@ ingester:
   annotations: {}
   image:
     registry: ""
-    repository: jaegertracing/jaeger-ingester
+    repository: jaegertracing/jaeger
     tag: ""
     digest: ""
     pullPolicy: IfNotPresent
