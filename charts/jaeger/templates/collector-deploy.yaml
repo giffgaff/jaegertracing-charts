@@ -198,7 +198,7 @@ spec:
       volumes:
         - name: user-config
           configMap:
-            name: user-config
+            name: {{ include "jaeger.userConfigName" . }}
       {{- range .Values.collector.extraConfigmapMounts }}
         - name: {{ .name }}
           configMap:

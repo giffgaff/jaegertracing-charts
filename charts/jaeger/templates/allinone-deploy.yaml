@@ -136,7 +136,7 @@ spec:
       {{ if .Values.userconfig }}
          - name: user-config
            configMap:
-            name: user-config
+            name: {{ include "jaeger.userConfigName" . }}
       {{- end }}
     {{- if not .Values.storage.badger.ephemeral }}
         - name: badger-data

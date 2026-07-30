@@ -47,10 +47,10 @@ This mode configures Jaeger to store trace data in an Elasticsearch backend, sui
        --set elasticsearch.master.replicaCount=1 \
        --set elasticsearch.data.replicaCount=0 \
        --set elasticsearch.coordinating.replicaCount=0 \
-       --set elasticsearch.ingest.replicaCount=0
+       --set elasticsearch.ingest.replicaCount=0 \
        --set agent.enabled=true \
        --set collector.enabled=true \
-       --set query.enabled=true
+       --set query.enabled=true \
        --set-file userconfig=path/to/configfile.yaml # Optional: user-specific config
    ```
 
@@ -64,7 +64,7 @@ This mode configures Jaeger to store trace data in an Elasticsearch backend, sui
        --set storage.type=elasticsearch \
        --set agent.enabled=true \
        --set collector.enabled=true \
-       --set query.enabled=true
+       --set query.enabled=true \
        --set-file userconfig=path/to/configfile.yaml # Optional: user-specific config
    ```
 

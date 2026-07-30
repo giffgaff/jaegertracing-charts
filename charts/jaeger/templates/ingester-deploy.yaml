@@ -35,7 +35,7 @@ spec:
        {{- if .Values.provisionDataStore.elasticsearch }}
       initContainers:
         - name: elasticsearch-checker
-          image: curlimages/curl
+          image: {{ include "curl.image" . }}
           command:
           - sh
           - "-c"
@@ -144,7 +144,7 @@ spec:
       volumes:
         - name: user-config
           configMap:
-            name: user-config
+            name: {{ include "jaeger.userConfigName" . }}
       {{- range .Values.ingester.extraConfigmapMounts }}
         - name: {{ .name }}
           configMap:

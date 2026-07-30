@@ -36,16 +36,14 @@ config:
           elasticsearch:
             index_prefix: jaeger
             server_urls: ["http://elasticsearch-master:9200"]
-            username: elastic
-            password: changeme
+            # username/password come from storage.elasticsearch.user/.password
           memory:
             max_traces: 100000
         archive_store:
           elasticsearch:
             index_prefix: jaeger-archive
             server_urls: ["http://elasticsearch-master:9200"]
-            username: elastic
-            password: changeme
+            # username/password come from storage.elasticsearch.user/.password
           memory:
             max_traces: 100000
 
@@ -404,6 +402,9 @@ ingester:
     # List of IP ranges that are allowed to access the load balancer (if supported)
     loadBalancerSourceRanges: []
     type: ClusterIP
+    healthCheck:
+      name: healthcheck
+      targetPort: healthcheck
   resources:
     {}
     # limits:

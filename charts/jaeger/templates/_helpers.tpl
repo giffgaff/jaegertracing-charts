@@ -811,3 +811,11 @@ Create pull secrets for hotrod image
     {{- .Release.Namespace -}}
   {{- end -}}
 {{- end -}}
+
+{{/*
+Release-scoped name for the v2 user-config ConfigMap, so multiple Jaeger
+releases in the same namespace don't collide on a shared "user-config" name.
+*/}}
+{{- define "jaeger.userConfigName" -}}
+{{- include "jaeger.fullname" . }}-user-config
+{{- end -}}

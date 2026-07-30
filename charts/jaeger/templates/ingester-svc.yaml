@@ -12,9 +12,9 @@ metadata:
 {{- end }}
 spec:
   ports:
-  - name: admin
-    port: 14270
-    targetPort: admin
+  - name: {{ .Values.ingester.service.healthCheck.name }}
+    port: 13133
+    targetPort: {{ .Values.ingester.service.healthCheck.targetPort }}
   selector:
     {{- include "jaeger.selectorLabels" . | nindent 4 }}
     app.kubernetes.io/component: ingester
