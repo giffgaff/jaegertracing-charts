@@ -129,12 +129,12 @@ spec:
       {{- if .Values.userconfig }}
         - name: user-config
           configMap:
-            name: user-config
+            name: {{ include "jaeger.fullname" . }}-user-config
       {{- end }}
       {{- if .Values.uiconfig }}
         - name: ui-config
           configMap:
-            name: ui-config
+            name: {{ include "jaeger.fullname" . }}-ui-config
       {{- end }}
       {{- with .Values.jaeger.extraVolumes }}
         {{- toYaml . | nindent 8 }}
