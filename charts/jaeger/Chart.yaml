@@ -3,7 +3,8 @@ appVersion: 2.20.0
 description: A Jaeger Helm chart for Kubernetes
 name: jaeger
 type: application
-version: 4.12.0
+# giffgaff patch release on top of upstream 4.12.0 (release-scoped config ConfigMaps).
+version: 4.12.1
 # Artifact Hub annotations
 # The jaeger image is whitelisted from security scanning because the reported
 # CVEs are in the upstream Alpine base image (OpenSSL libcrypto3/libssl3) and
